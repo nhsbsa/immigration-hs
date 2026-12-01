@@ -1,15 +1,19 @@
 {
   "scripts": {
-    "dev": "govuk-prototype-kit dev",
-    "serve": "govuk-prototype-kit serve",
-    "start": "govuk-prototype-kit start"
-  },
+  "dev": "govuk-prototype-kit dev",
+  "serve": "govuk-prototype-kit serve",
+  "start": "govuk-prototype-kit start",
+  "postinstall": "patch-package"
+},
   "dependencies": {
-    "@govuk-prototype-kit/common-templates": "2.0.1",
-    "@ministryofjustice/frontend": "^8.0.0",
+    "@govuk-prototype-kit/common-templates": "3.0.1",
+    "@ministryofjustice/frontend": "12.0.1",
     "axios": "^1.13.2",
     "express": "^5.2.1",
-    "govuk-frontend": "5.13.0",
-    "govuk-prototype-kit": "13.20.0"
+    "govuk-frontend": "6.6.0",
+    "govuk-prototype-kit": "14.0.4"
+  },
+  "devDependencies": {
+    "patch-package": "^8.0.1"
   }
 }
