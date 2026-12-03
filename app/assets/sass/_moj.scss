@@ -1,0 +1,6 @@
+@forward "node_modules/govuk-frontend/dist/govuk" with (
+  $govuk-assets-path: "/assets/",
+  $govuk-global-styles: true
+);
+
+@forward "node_modules/@ministryofjustice/frontend/moj/all";
