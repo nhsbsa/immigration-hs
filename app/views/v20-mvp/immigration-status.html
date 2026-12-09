@@ -10,8 +10,7 @@ Immigration status
   <p class="govuk-phase-banner__content">
     <span class="govuk-phase-banner__text">
       Your
-      <a class="govuk-link" href="https://wh1.snapsurveys.com/SURVEY_PREVIEW.asp?k=162645215363" target="_blank"
-        rel="noopener noreferrer">feedback</a>
+      <a class="govuk-link" href="https://wh1.snapsurveys.com/SURVEY_PREVIEW.asp?k=162645215363" target="_blank" rel="noopener noreferrer">feedback</a>
       (opens in new tab) will help us to improve this service.
     </span>
   </p>
@@ -27,6 +26,7 @@ Immigration status
     <form class="form" id="immigration-status-form">
 
       <fieldset class="govuk-fieldset">
+
         <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
           <span class="govuk-caption-l">Application</span>
           <h1 class="govuk-fieldset__heading">
@@ -46,9 +46,11 @@ Immigration status
                    name="immigration-status"
                    type="radio"
                    value="visa">
+
             <label class="govuk-label govuk-radios__label" for="status-valid-leave">
               Has valid leave to remain in the UK
             </label>
+
             <div class="govuk-hint govuk-radios__hint">
               This includes having a UK visa, indefinite or limited leave to remain, or settled status
             </div>
@@ -60,9 +62,11 @@ Immigration status
                    name="immigration-status"
                    type="radio"
                    value="british-citizen">
+
             <label class="govuk-label govuk-radios__label" for="status-british-citizen">
               Has British citizenship
             </label>
+
             <div class="govuk-hint govuk-radios__hint">
               This grants the right to live in the UK without immigration restrictions
             </div>
@@ -74,6 +78,7 @@ Immigration status
                    name="immigration-status"
                    type="radio"
                    value="no-visa">
+
             <label class="govuk-label govuk-radios__label" for="status-no-visa">
               Is living outside the UK and does not hold a UK visa
             </label>
@@ -88,10 +93,12 @@ Immigration status
                    type="radio"
                    value="other"
                    data-aria-controls="conditional-status-other">
+
             <label class="govuk-label govuk-radios__label" for="status-other">
               Other
             </label>
-              <div class="govuk-hint govuk-radios__hint">
+
+            <div class="govuk-hint govuk-radios__hint">
               Select this if your immigration status is not covered by the other options, for example you have a pending visa status
             </div>
           </div>
@@ -100,18 +107,34 @@ Immigration status
                id="conditional-status-other">
 
             <div class="govuk-form-group">
+
               <label class="govuk-label" for="status-other-details">
                 Provide details of the applicant's current UK immigration status
               </label>
-              <textarea class="govuk-textarea"
-                        id="status-other-details"
-                        name="statusOtherDetails"
-                        rows="3"></textarea>
-            </div>
 
+              <div class="govuk-character-count"
+                   data-module="govuk-character-count"
+                   data-maxlength="2000">
+
+                <textarea class="govuk-textarea govuk-js-character-count"
+                          id="status-other-details"
+                          name="statusOtherDetails"
+                          rows="5"
+                          maxlength="2000"
+                          aria-describedby="status-other-details-info"></textarea>
+
+                <div id="status-other-details-info"
+                     class="govuk-hint govuk-character-count__message">
+                  You have 2000 characters remaining
+                </div>
+
+              </div>
+
+            </div>
           </div>
 
         </div>
+
       </fieldset>
 
       <br>
@@ -127,7 +150,6 @@ Immigration status
 
 <script>
   document.getElementById('immigration-status-form').addEventListener('submit', function (event) {
-
     event.preventDefault();
 
     var selectedStatus = document.querySelector('input[name="immigration-status"]:checked');
@@ -140,14 +162,18 @@ Immigration status
     sessionStorage.setItem('immigrationStatus', selectedStatus.value);
     sessionStorage.setItem('immigrationStatusLabel', selectedStatus.nextElementSibling.textContent.trim());
 
+    // Save additional details if Other is selected.
+    if (selectedStatus.value === 'other') {
+      var otherDetails = document.getElementById('status-other-details').value;
+      sessionStorage.setItem('immigrationStatusOtherDetails', otherDetails);
+    }
+
     // Applicants with valid leave to remain need to provide a share code.
     if (selectedStatus.value === 'visa') {
       window.location.href = '/v20-mvp/share-code-current-immigration';
     } else {
       window.location.href = '/v20-mvp/visa-cya-immigration';
     }
-
   });
 </script>
-
 {% endblock %}
