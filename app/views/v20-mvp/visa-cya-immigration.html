@@ -74,15 +74,14 @@ Check visa details
             Current immigration status
           </dt>
           <dd class="govuk-summary-list__value" id="immigration-status-summary">
-            
           </dd>
         </div>
 
-        <div class="govuk-summary-list__row">
+        <div class="govuk-summary-list__row" id="additional-information-row">
           <dt class="govuk-summary-list__key">
             Additional information
           </dt>
-          <dd class="govuk-summary-list__value" id="immigration-status-summary">
+          <dd class="govuk-summary-list__value">
             I am awaiting a confirmation on my visa
           </dd>
         </div>
@@ -143,11 +142,20 @@ document.addEventListener('DOMContentLoaded', function() {
   var selectedStatusLabel = sessionStorage.getItem('immigrationStatusLabel');
 
   var summaryElement = document.getElementById('immigration-status-summary');
+  var additionalInfoRow = document.getElementById('additional-information-row');
 
   if (selectedStatusLabel) {
     summaryElement.textContent = selectedStatusLabel;
   } else {
     summaryElement.textContent = 'Not provided';
+  }
+
+  // Hide additional information for British citizens or applicants living outside the UK
+  if (
+    selectedStatusLabel === 'British citizenship' ||
+    selectedStatusLabel === 'Living outside the UK'
+  ) {
+    additionalInfoRow.style.display = 'none';
   }
 
 });
