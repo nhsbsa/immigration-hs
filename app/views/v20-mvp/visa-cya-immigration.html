@@ -81,15 +81,14 @@ Check visa details
           <dt class="govuk-summary-list__key">
             Additional information
           </dt>
-          <dd class="govuk-summary-list__value">
-            I am awaiting a confirmation on my visa
+          <dd class="govuk-summary-list__value" id="additional-information-summary">
           </dd>
         </div>
 
       </dl>
 
       <div class="govuk-form-group">
-        <fieldset class="govuk-fieldset" aria-describedby="waste-hint">
+        <fieldset class="govuk-fieldset">
 
           <h2 class="govuk-heading-m">Declaration</h2>
 
@@ -139,23 +138,30 @@ Check visa details
 <script>
 document.addEventListener('DOMContentLoaded', function() {
 
+  var selectedStatus = sessionStorage.getItem('immigrationStatus');
   var selectedStatusLabel = sessionStorage.getItem('immigrationStatusLabel');
+  var otherDetails = sessionStorage.getItem('immigrationStatusOtherDetails');
 
   var summaryElement = document.getElementById('immigration-status-summary');
   var additionalInfoRow = document.getElementById('additional-information-row');
+  var additionalInfoSummary = document.getElementById('additional-information-summary');
 
-  if (selectedStatusLabel) {
-    summaryElement.textContent = selectedStatusLabel;
-  } else {
-    summaryElement.textContent = 'Not provided';
+  // Display selected immigration status
+  summaryElement.textContent = selectedStatusLabel || 'Not provided';
+
+  // Hide additional information for British citizens and applicants living outside the UK
+  if (selectedStatus === 'british-citizen' || selectedStatus === 'no-visa') {
+    additionalInfoRow.style.display = 'none';
   }
 
-  // Hide additional information for British citizens or applicants living outside the UK
-  if (
-    selectedStatusLabel === 'British citizenship' ||
-    selectedStatusLabel === 'Living outside the UK'
-  ) {
-    additionalInfoRow.style.display = 'none';
+  // Display additional information for applicants selecting Other
+  else if (selectedStatus === 'other') {
+    additionalInfoSummary.textContent = otherDetails || 'Not provided';
+  }
+
+  // Display additional information for all other statuses
+  else {
+    additionalInfoSummary.textContent = 'I am awaiting a confirmation on my visa';
   }
 
 });
